@@ -1,12 +1,18 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
 
 import RootLayout from "../Layout/RootLayout/RootLayout";
-import ProductDetails from "../Components/Products/ProductDetails/ProductDetails";
 
 import Home from "../pages/Home/Home";
 import About from "../pages/About/About";
 import Contact from "../pages/Contact/Contact";
 import NotFound from "../pages/NotFound/NotFound";
+
+import CartPage from "../pages/CartPage/CartPage";
+
+// Auth Pages
+import auth_router from "./auth_router";
+
+import ProductDetails from "../components/Products/ProductDetails/ProductDetails";
 
 const router = createBrowserRouter([
     {
@@ -26,8 +32,18 @@ const router = createBrowserRouter([
                 element: <Contact />
             },
             {
-              path: "products/:id",
-              element: <ProductDetails />
+                path: "products/:id",
+                element: <ProductDetails />
+            },
+            {
+                path: "cart",
+                element: <CartPage />
+            },
+            {
+                path: "accounts",
+                children : [
+                    ...auth_router
+                ]
             },
             {
                 path: "*",

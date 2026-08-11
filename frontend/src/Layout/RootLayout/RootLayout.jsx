@@ -1,18 +1,18 @@
 import { Outlet } from "react-router";
-
+import './RootLayout.css';
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 
 export default function RootLayout() {
     return (
         <>
-        <header classname = "fixed-top">
+        <header className="fixed-top">
             <Navbar />
         </header>
-        <main classname = "">
+        <main>
             <Outlet />
         </main>
-        <footer>
+        <footer className="w-100 text-center text-info bg-dark">
             <Footer />
         </footer>
         </>

@@ -7,7 +7,7 @@ export default function useProduct(id) {
 
     useEffect(() => {
         getProduct(id)
-        .then(response => setProduct(response.data.product))
+        .then(response => setProduct(response.data))
         .finally(() => setLoading(false));
 
     }, []);
